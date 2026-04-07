@@ -20,9 +20,9 @@ docker_session/
 ├── Dockerfile.frontend         # Dockerfile for the frontend HTML application
 ├── README.md                   # This file
 ├── apps/
-│   ├── backend/                # Source code for the Flask backend app (to be added)
-│   └── frontend/               # Source code for the HTML frontend app (to be added)
-└── docker-compose.yml          # Docker Compose configuration (to be added)
+│   ├── backend/                # Source code for the Flask backend app
+│   └── frontend/               # Source code for the HTML frontend app
+└── docker-compose.yml          # Docker Compose configuration
 ```
 
 ## Prerequisites
@@ -88,8 +88,8 @@ Once the applications are added:
    ```
 
 3. Access the applications:
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:8000
+   - Frontend: http://localhost:8000
+   - Backend API: http://localhost:8888
 
 ## Applications Overview
 
