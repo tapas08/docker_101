@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Intro - Frontend</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        .ping-section {
+            margin: 30px 0;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #218838;
+        }
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Docker Introduction</h1>
+        <p class="subtitle">Frontend Application Demo</p>
+
+        <div class="instructions">
+            <h3>Instructions</h3>
+            <p>Welcome to the Docker Introduction frontend demo! This page demonstrates how a simple HTML/JavaScript application can communicate with a backend API.</p>
+            <p><strong>What you'll learn:</strong></p>
+            <ul>
+                <li>How frontend applications make API calls</li>
+                <li>Basic JavaScript fetch API usage</li>
+                <li>Handling API responses and errors</li>
+                <li>Containerizing static web applications with Docker</li>
+            </ul>
+            <p><strong>To test the connection:</strong> Click the "Ping Backend" button below. This will make a request to the backend API at <code>http://localhost:8000/ping</code> and display the response.</p>
+            <p><em>Note: Make sure the backend service is running for this to work.</em></p>
+        </div>
+
+        <div class="ping-section">
+            <button id="pingButton" onclick="pingBackend()">Ping Backend</button>
+            <div id="result" class="hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        async function pingBackend() {
+            const button = document.getElementById('pingButton');
+            const result = document.getElementById('result');
+
+            // Disable button and show loading
+            button.disabled = true;
+            button.textContent = 'Pinging...';
+            result.className = 'loading';
+            result.textContent = 'Sending request to backend...';
+            result.classList.remove('hidden');
+
+            try {
+                const response = await fetch('http://localhost:8000/ping');
+                const data = await response.json();
+                console.log('Backend response:', response);
+
+                if (response.ok) {
+                    result.className = 'success';
+                    result.textContent = `✅ Success! Backend responded: "${data.message}"`;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                result.className = 'error';
+                result.textContent = `❌ Error: ${error.message}. Make sure the backend is running on port 8000.`;
+            } finally {
+                // Re-enable button
+                button.disabled = false;
+                button.textContent = 'Ping Backend';
+            }
+        }
+    </script>
+</body>
+</html>
